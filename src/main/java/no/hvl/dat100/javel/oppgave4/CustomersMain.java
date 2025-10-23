@@ -10,14 +10,33 @@ public class CustomersMain {
         System.out.println("==============");
         System.out.println("OPPGAVE 4");
         System.out.println("==============");
-        System.out.println();
 
-        /*
-        TODO
+        Customers registry = new Customers(5);
 
-         Write code that uses and tests the methods implemented in the Customers class
+        Customer alpha = new Customer("Per Hansen", "per.hansen@example.com", 2001, PowerAgreementType.SPOTPRICE);
+        Customer beta = new Customer("Lise Olsen", "lise.olsen@example.com", 2002, PowerAgreementType.POWERSUPPORT);
 
-        */
+        boolean addedAlpha = registry.addCustomer(alpha);
+        boolean addedBeta = registry.addCustomer(beta);
+        System.out.printf("La til Per? %b%n", addedAlpha);
+        System.out.printf("La til Lise? %b%n", addedBeta);
+
+        System.out.printf("Antall kunder: %d%n", registry.countNonNull());
+
+        Customer lookup = registry.getCustomer(2002);
+        System.out.println("Fant kunde 2002: " + lookup);
+
+        Customer removed = registry.removeCustomer(2001);
+        System.out.println("Fjernet kunde 2001: " + removed);
+
+        System.out.printf("Antall kunder etter sletting: %d%n", registry.countNonNull());
+
+        System.out.println("Liste over kunder i registeret:");
+        for (Customer customer : registry.getCustomers()) {
+            if (customer != null) {
+                System.out.println(customer);
+            }
+        }
 
     }
 }

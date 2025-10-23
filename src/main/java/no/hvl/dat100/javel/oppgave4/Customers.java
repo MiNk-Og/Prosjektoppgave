@@ -9,17 +9,20 @@ public class Customers {
     // a) Complete constructor
     public Customers(int size) {
 
-        // TODO
+        customers = new Customer[size];
 
     }
 
     // b) count number of non-null references
     public int countNonNull() {
 
-
         int count = 0;
 
-        // TODO
+        for (Customer customer : customers) {
+            if (customer != null) {
+                count++;
+            }
+        }
 
         return count;
     }
@@ -30,7 +33,15 @@ public class Customers {
         boolean funnet = false;
         Customer c = null;
 
-        // TODO
+        int index = 0;
+        while (!funnet && index < customers.length) {
+            Customer current = customers[index];
+            if (current != null && current.getCustomerId() == customer_id) {
+                funnet = true;
+                c = current;
+            }
+            index++;
+        }
 
         return c;
     }
@@ -40,7 +51,16 @@ public class Customers {
 
         boolean inserted = false;
 
-        // TODO
+        if (c == null) {
+            return false;
+        }
+
+        for (int index = 0; index < customers.length && !inserted; index++) {
+            if (customers[index] == null) {
+                customers[index] = c;
+                inserted = true;
+            }
+        }
 
         return inserted;
     }
@@ -51,7 +71,14 @@ public class Customers {
         boolean deleted = false;
         Customer c = null;
 
-        // TODO
+        for (int index = 0; index < customers.length && !deleted; index++) {
+            Customer current = customers[index];
+            if (current != null && current.getCustomerId() == customer_id) {
+                c = current;
+                customers[index] = null;
+                deleted = true;
+            }
+        }
 
         return c;
     }
@@ -61,7 +88,7 @@ public class Customers {
 
         Customer[] customers = null;
 
-        // TODO
+        customers = this.customers;
 
         return customers;
     }

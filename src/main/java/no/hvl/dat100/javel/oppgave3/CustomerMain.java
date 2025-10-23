@@ -1,7 +1,5 @@
 package no.hvl.dat100.javel.oppgave3;
 
-import no.hvl.dat100.javel.oppgave4.Customers;
-
 public class CustomerMain {
 
     public static void main(String[] args) {
@@ -9,13 +7,19 @@ public class CustomerMain {
         System.out.println("==============");
         System.out.println("OPPGAVE 3");
         System.out.println("==============");
-        System.out.println();
 
-        /*
-        TODO
+        Customer customer = new Customer("Ola Nordmann", "ola.nordmann@example.com", 1001, PowerAgreementType.SPOTPRICE);
 
-         Write code that creates a Customer object and teste the methods implemented in the class
+        System.out.println(customer);
+        System.out.printf("Navn: %s%n", customer.getName());
+        System.out.printf("E-post: %s%n", customer.getEmail());
+        System.out.printf("Kunde-ID: %d%n", customer.getCustomerId());
+        System.out.printf("Avtaletype: %s%n", customer.getAgreement());
 
-        */
+        customer.setName("Ola K. Nordmann");
+        customer.setAgreement(PowerAgreementType.NORGESPRICE);
+        System.out.println("Etter oppdatering:");
+        System.out.println(customer);
+
     }
 }

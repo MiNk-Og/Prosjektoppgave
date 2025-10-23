@@ -11,14 +11,19 @@ public class InvoiceMain {
         System.out.println("==============");
         System.out.println("OPPGAVE 5");
         System.out.println("==============");
-        System.out.println();
 
-        /*
-        TODO
+        Customer c1 = new Customer("Kari Nordmann", "kari.nordmann@example.com", 3001, PowerAgreementType.POWERSUPPORT);
+        Customer c2 = new Customer("Per Olsen", "per.olsen@example.com", 3002, PowerAgreementType.NORGESPRICE);
+        Customer c3 = new Customer("Eva Hansen", "eva.hansen@example.com", 3003, PowerAgreementType.SPOTPRICE);
 
-         Write code that uses the methods implemented in the Invoice-classes
+        double[][] prices = MonthPowerData.powerprices_month;
 
-        */
+        Invoice januaryKari = new Invoice(c1, "Januar", CustomerPowerUsageData.usage_month_customer1, prices);
+        Invoice januaryPer = new Invoice(c2, "Januar", CustomerPowerUsageData.usage_month_customer2, prices);
+        Invoice januaryEva = new Invoice(c3, "Januar", CustomerPowerUsageData.usage_month_customer3, prices);
+
+        Invoice[] invoices = {januaryKari, januaryPer, januaryEva};
+        Invoices.processInvoices(invoices);
 
     }
 }
